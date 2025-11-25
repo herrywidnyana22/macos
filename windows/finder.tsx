@@ -45,23 +45,24 @@ const FinderWindow = () => {
                         onClick={(item) => setActiveLocation(item)} 
                     />
                 </div>
-                <ul className="content">
+                <div className="flex gap-14 justify-between items-start p-4">
                     {activeLocation?.children.map((item: LocationValue) => (
-                        <li
+                        <div
                             key={item.id}
                             onClick={() => openItem(item)}
-                            className={item.position}
+                            className="size-14 flex-col items-center justify-center"
                         >
                             <Image
                                 src={item.icon}
                                 alt={item.name}
                                 width={128}
                                 height={128}
+                                className="object-cover"
                             />
-                            <p>{item.name}</p>
-                        </li>
+                            <p className="text-sm text-center">{item.name}</p>
+                        </div>
                     ))}
-                </ul>
+                </div>
             </div>
         </>
     );

@@ -1,3 +1,54 @@
+
+export const profile = {
+    type: "profile",
+    name: "Herry",
+    fullName: "Gede Herry Widnyana",
+    jenisKelamin: "Pria",
+    role: "Fullstack Developer",
+    summary: "“Teknologi itu harusnya mempermudah, bukan bikin ribet — di situlah inti dari engineering yang bagus.”",
+    image: "/images/profile.webp",
+    birth_place: "Tejakula, Buleleng - Bali",
+    birth_date: "1994-11-22",
+    experienceYears: 3,
+    projectCount: 6,
+}
+
+export const educations = [
+  {
+    type: "education",
+    school: "SDN 3 Busungbiu",
+    major: "Sekolah Dasar",
+    year: "2001 - 2007",
+    icon: "/images/sd.jpg",
+    subIcon: "/icons/education.png",
+  },
+  {
+    type: "education",
+    school: "SMPN 4 Busungbiu",
+    major: "Sekolah Menengah Pertama",
+    year: "2007 - 2010",
+    icon: "/images/smp.jpg",
+    subIcon: "/icons/education.png",
+  },
+  {
+    type: "education",
+    school: "SMKN 2 Seririt",
+    major: "Teknik Komputer & Jaringan",
+    year: "2010 - 2013",
+    icon: "/images/smk.png",
+    subIcon: "/icons/education.png",
+  },
+  {
+    type: "education",
+    school: "ITB STIKOM BALI",
+    major: "S1 - Sistem Komputer",
+    year: "2013 - 2017",
+    icon: "/images/stikom.webp",
+    subIcon: "/icons/education.png",
+  },
+];
+
+
 export const navLinks = [
   {
     id: 1,
@@ -156,6 +207,7 @@ export const socials = [
     link: "https://www.linkedin.com/company/javascriptmastery/posts/?feedView=all",
   },
 ];
+
 
 export const photosLinks = [
   {

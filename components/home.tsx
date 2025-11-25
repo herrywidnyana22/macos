@@ -2,48 +2,52 @@
 
 import clsx from "clsx";
 import Image from "next/image";
+import { useEffect, useState } from "react";
+import ContactWidget from "@/components/contactWidget";
+import ProfileWidget from "@/components/profileWidget";
+import EducationWidget from "@/components/educationWidget";
 
-import { locations } from "@/lib/constant";
-import { useGSAP } from "@gsap/react";
-import { Draggable } from "gsap/Draggable";
-import userWindowStore from "@/store/window";
-import useLocationStore from "@/store/location";
 
 export const Home = () => {
-    const projects = locations.work?.children ?? []
+  const [contactX, setContactX] = useState<number>(0)
+  const [profileY, setProfileY] = useState<number>(24)
+  const [educationY, setEducationY] = useState<number>(24 + 240)
 
-    const { openWindow } = userWindowStore()
-    const { setActiveLocation } = useLocationStore()
+   useEffect(() => {
+     const compute = () => {
+       const w = typeof window !== 'undefined' ? window.innerWidth : 1200
+       // reserve ~300px for widget width, place 24px from right
+       setContactX(Math.max(24, w - 320 - 24))
 
-    const onOpenProject = (project: LocationValue) => {
-        setActiveLocation(project)
-        openWindow('finder')
-    }
+       // measure navbar height and profile height to compute Y positions
+       const nav = typeof window !== 'undefined' ? document.querySelector('nav') as HTMLElement : null
+       const navHeight = nav?.getBoundingClientRect().height ?? 0
+       const marginTop = 16
 
-    useGSAP(() => {
-        Draggable.create('.folder')
-    }, [])
+       const profileEl = typeof window !== 'undefined' ? document.getElementById('profile-widget') as HTMLElement : null
+       const profileHeight = profileEl?.getBoundingClientRect().height ?? 240
 
-    return ( 
-        <section id="home">
-            <ul>
-                {projects.map((project) => (
-                    <li 
-                        key={project.id}
-                        onClick={() => onOpenProject(project)}
-                        className={clsx('group folder', project.windowPosition)}
-                    >
-                        <Image 
-                            src={'/images/folder.png'}
-                            alt={project.name}
-                            width={128}
-                            height={128}
-                            className="size-12"
-                        />
-                        <p>{project.name}</p>
-                    </li>
-                ))}
-            </ul>
-        </section>
+       // profile starts right below nav
+       setProfileY(Math.max(24, navHeight + marginTop))
+       // education starts below profile (profileHeight + gap)
+       setEducationY(Math.max(24, navHeight + marginTop + profileHeight + 24))
+     }
+
+     compute()
+     window.addEventListener('resize', compute)
+     return () => window.removeEventListener('resize', compute)
+   }, [])
+
+    // Profile top-left + Education directly below it. Contact on top-right.
+    const profileX = 24
+    const educationX = 24
+
+    return (
+      <section className="relative w-full">
+        {/* Fixed positioned widgets */}
+        <ProfileWidget useFixed={true} initialX={profileX} initialY={profileY} />
+        <EducationWidget useFixed={true} initialX={educationX} initialY={educationY} />
+        <ContactWidget useFixed={true} initialX={contactX} initialY={profileY} />
+      </section>
     );
 }

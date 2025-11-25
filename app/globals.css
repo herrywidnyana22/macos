@@ -79,10 +79,10 @@ body {
   }
 
   #dock {
-    @apply absolute bottom-5 left-1/2 -translate-x-1/2 z-50 select-none max-sm:hidden;
+    @apply absolute bottom-5 left-1/2 -translate-x-1/2 z-50 select-none max-sm:hidden rounded-2xl p-px bg-linear-to-br from-white/6 to-white/2;
 
     .dock-container {
-      @apply bg-white/20 backdrop-blur-md justify-between rounded-2xl p-1.5 flex items-end gap-1.5;
+      @apply rounded-2xl bg-white/6 backdrop-blur-md backdrop-saturate-150 justify-between p-1.5 flex items-end gap-1.5 border border-white/6 shadow-[0_8px_30px_rgba(2,6,23,0.35)];
     }
 
     .tooltip {
@@ -392,5 +392,100 @@ body {
         }
       }
     }
+  }
+
+  /* Contact widget (liquid glass) */
+  .contact-widget-outer {
+    @apply rounded-lg p-px bg-linear-to-br from-white/6 to-white/2 shadow-[0_8px_30px_rgba(2,6,23,0.6)] backdrop-blur-md backdrop-saturate-150;
+  }
+
+  .contact-widget-inner {
+    @apply w-60 rounded-lg p-2 bg-white/3 border border-white/6 flex flex-col gap-2 text-[13px] text-[#e6eef6];
+  }
+
+  .cw-handle {
+    @apply flex items-center gap-2 cursor-grab select-none;
+  }
+
+  .cw-handle:active { @apply cursor-grabbing; }
+
+  .cw-dot { @apply size-2.5 rounded-full bg-linear-to-b from-white to-slate-200 opacity-90 shadow-inner; }
+  .cw-title { @apply font-semibold text-sm; }
+
+  .cw-content { @apply flex flex-col gap-2; }
+  .cw-cta { @apply m-0 font-semibold; }
+  .cw-list { @apply flex flex-col gap-1.5; }
+
+  .cw-item { @apply flex items-center gap-3 no-underline text-inherit p-1 rounded-md transition-transform duration-150; }
+  .cw-item:hover { @apply translate-x-1; }
+
+  .cw-icon { @apply size-8 rounded-md grid place-items-center; }
+  .cw-text { @apply text-sm; }
+
+  /* Profile widget extras */
+  .profile-badge {
+    @apply text-xs bg-white/8 px-3 py-1 rounded-full border border-white/8 text-gray-100;
+  }
+
+  /* Education timeline */
+  .edu-timeline {
+    @apply relative pl-6;
+  }
+
+  .edu-item {
+    @apply relative mb-4 pl-4;
+  }
+
+  .edu-dot {
+    @apply absolute left-0 top-1 w-2.5 h-2.5 rounded-full bg-white border border-white/30 shadow-md;
+  }
+
+  .edu-card {
+    @apply bg-transparent text-sm;
+  }
+
+  .edu-year {
+    @apply text-xs text-gray-400;
+  }
+
+  /* Horizontal education timeline (portfolio style) */
+  .edu-widget-inner {
+    @apply rounded-lg p-4 bg-linear-to-br from-purple-800/25 to-purple-900/30 border border-white/6 backdrop-blur-md text-[#f3e8ff];
+  }
+
+  .edu-line {
+    position: absolute;
+    left: 3rem;
+    right: 3rem;
+    top: 3.5rem;
+    height: 4px;
+    background: linear-gradient(90deg, rgba(250,204,21,0.95) 0%, rgba(250,204,21,0.75) 50%, rgba(250,204,21,0.95) 100%);
+    opacity: 0.95;
+    border-radius: 99px;
+    z-index: 0;
+  }
+
+  .edu-horizontal-list {
+    @apply relative z-10 flex items-start justify-between;
+  }
+
+  .edu-item-horizontal {
+    @apply relative z-10 flex flex-col items-center text-center px-4;
+  }
+
+  .edu-logo-circle {
+    @apply w-16 h-16 rounded-full bg-white grid place-items-center border-2 border-amber-400 shadow-[0_6px_18px_rgba(11,7,24,0.35)];
+  }
+
+  .edu-title-highlight {
+    @apply mt-3 font-bold text-orange-300 text-sm uppercase leading-4;
+  }
+
+  .edu-sub {
+    @apply text-xs text-gray-200 mt-1;
+  }
+
+  .edu-item-horizontal .edu-year {
+    @apply text-sm text-gray-300 mt-2;
   }
 }

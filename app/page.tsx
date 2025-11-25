@@ -26,7 +26,7 @@ export default function Page() {
       <Text/>
       <Img/>
       <Contact/>
-      <Home/>
+      <Home/>     
     </main>
   );
 }
